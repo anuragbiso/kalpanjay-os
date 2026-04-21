@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalpanjay OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ─────────────── SIDEBAR ─────────────── -->
+      <aside class="sidebar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-label="Kalpanjay OS">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+          </svg>
+          <div class="brand-text">
+            <div class="brand-name">Kalpanjay OS</div>
+            <div class="brand-sub">for Sahyadri Farms</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-tab="today">
+            <span class="nav-dot"></span>Today
+            <span class="nav-badge">11</span>
+          </button>
+          <button class="nav-item" data-tab="stage">
+            <span class="nav-dot"></span>Stage × Acreage
+          </button>
+          <button class="nav-item" data-tab="plot">
+            <span class="nav-dot"></span>Plot scorecard
+          </button>
+          <button class="nav-item" data-tab="agronomist">
+            <span class="nav-dot"></span>Agronomist activity
+          </button>
+          <button class="nav-item" data-tab="rules">
+            <span class="nav-dot"></span>Rules engine
+            <span class="nav-badge soft">47</span>
+          </button>
+          <button class="nav-item" data-tab="forecast">
+            <span class="nav-dot"></span>Forecast
+            <span class="nav-badge v2">V2</span>
+          </button>
+          <button class="nav-item" data-tab="parameters">
+            <span class="nav-dot"></span>Parameter study
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="user">
+            <div class="user-avatar">KP</div>
+            <div class="user-meta">
+              <div class="user-name">Kalpanjay Nathe</div>
+              <div class="user-role">Head of Agronomy</div>
+            </div>
+          </div>
+          <div class="sync">
+            <span class="sync-dot"></span>
+            Last sync: 14 min ago
+          </div>
+        </div>
+      </aside>
+
+      <!-- ─────────────── MAIN ─────────────── -->
+      <main class="main">
+        <!-- ===== TODAY TAB ===== -->
+        <section class="tab active" id="tab-today">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Tuesday · 21 April 2026 · 7:12 AM IST</div>
+              <h1 class="page-title">
+                Good morning, Kalpanjay-ji.
+                <span class="title-accent">11 plots need you today.</span>
+              </h1>
+              <p class="page-sub">
+                Of the 218 plots visited yesterday, these are the ones the rules flagged. 4 are in
+                Sawargao — you could cover them in one trip.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost">Export list</button>
+              <button class="btn primary">Open triage</button>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Red alert</div>
+              <div class="kpi-value">11 <span class="kpi-unit">plots</span></div>
+              <div class="kpi-delta up">↑ 3 from Monday</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Yellow · watch</div>
+              <div class="kpi-value">47 <span class="kpi-unit">plots</span></div>
+              <div class="kpi-delta flat">— unchanged</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Green · autopilot</div>
+              <div class="kpi-value">160 <span class="kpi-unit">plots</span></div>
+              <div class="kpi-delta up good">↑ 6 promoted overnight</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Field → dashboard latency</div>
+              <div class="kpi-value">14 <span class="kpi-unit">min</span></div>
+              <div class="kpi-delta good">within your 24 hr SLA</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Rules triggered overnight</div>
+              <div class="kpi-value">23</div>
+              <div class="kpi-delta">
+                <a href="#" data-tab-link="rules" class="inline-link">view engine</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2 triage-row">
+            <div class="card triage-card">
+              <div class="card-head">
+                <div class="card-title">Today's red plots</div>
+                <div class="card-sub">
+                  Ranked by severity × acreage × days-since-last-visit
+                </div>
+              </div>
+              <div class="triage-table">
+                <div class="triage-row-head">
+                  <div>#</div>
+                  <div>Plot · Farmer</div>
+                  <div>Stage</div>
+                  <div>Rule triggered</div>
+                  <div>Last visit</div>
+                  <div>Acres</div>
+                  <div>Agronomist</div>
+                </div>
+
+                <!-- rows populated by JS -->
+                <div id="triage-rows"></div>
+              </div>
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Showing 11 of 11 · Severity score is a weighted sum of rule confidence, acreage,
+                  and days-since-last-visit.
+                </span>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="card map-card">
+                <div class="card-head">
+                  <div class="card-title">Where they are</div>
+                  <div class="card-sub">Cluster in Sawargao — bigger than usual</div>
+                </div>
+                <div class="map-wrap">
+                  <svg viewBox="0 0 320 240" class="map-svg" aria-label="Plot clusters by village">
+                    <!-- Nashik district outline (approximate) -->
+                    <path
+                      d="M 30 60 Q 60 30 110 40 Q 160 45 200 30 Q 260 40 290 70 Q 295 110 280 150 Q 270 190 230 210 Q 180 220 130 210 Q 80 205 50 180 Q 25 140 30 60 Z"
+                      fill="var(--surface-alt)"
+                      stroke="var(--border)"
+                      stroke-width="1"
+                    />
+                    <!-- clusters -->
+                    <g class="cluster"
+                      transform="translate(90,130)"
+                      data-village="Sawargao">
+                      <circle r="26" fill="var(--danger-soft)" />
+                      <circle r="14" fill="var(--danger)" />
+                      <text y="4" text-anchor="middle" class="map-num">4</text>
+                    </g>
+                    <g class="cluster" transform="translate(195,95)">
+                      <circle r="20" fill="var(--danger-soft)" />
+                      <circle r="10" fill="var(--danger)" />
+                      <text y="4" text-anchor="middle" class="map-num">3</text>
+                    </g>
+                    <g class="cluster" transform="translate(225,165)">
+                      <circle r="16" fill="var(--warn-soft)" />
+                      <circle r="8" fill="var(--warn)" />
+                      <text y="4" text-anchor="middle" class="map-num">2</text>
+                    </g>
+                    <g class="cluster" transform="translate(140,175)">
+                      <circle r="12" fill="var(--warn-soft)" />
+                      <circle r="6" fill="var(--warn)" />
+                      <text y="3" text-anchor="middle" class="map-num">2</text>
+                    </g>
+                    <!-- village labels -->
+                    <text x="90" y="175" text-anchor="middle" class="map-label">Sawargao · 4</text>
+                    <text x="195" y="75" text-anchor="middle" class="map-label">Narayan Tembe · 3</text>
+                    <text x="225" y="195" text-anchor="middle" class="map-label">Khadk Malegaon · 2</text>
+                    <text x="140" y="202" text-anchor="middle" class="map-label">Nashik Block · 2</text>
+                  </svg>
+                </div>
+                <div class="card-foot">
+                  <span class="foot-muted">
+                    Tap a cluster to filter the triage list. Route optimisation V1.5.
+                  </span>
+                </div>
+              </div>
+
+              <div class="card voice-card">
+                <div class="card-head">
+                  <div class="card-title">Your rules at work</div>
+                  <div class="card-sub">Rules you authored · active this week</div>
+                </div>
+                <div class="voice-list">
+                  <div class="voice-item">
+                    <div class="voice-date">Apr 16 · 2026</div>
+                    <div class="voice-body">
+                      <strong>Tank-calc exception for 90–121 DAP grafted plants</strong>
+                      <p>
+                        <em>"Don't follow tank-calc rigidly. 1.5 h calc vs 5–7 h actual won't
+                        work."</em>
+                      </p>
+                      <div class="voice-stat">
+                        <span class="stat-chip">7 plots</span> corrected this month ·
+                        <span class="stat-chip">2 flagged</span> today
+                      </div>
+                    </div>
+                  </div>
+                  <div class="voice-item">
+                    <div class="voice-date">Apr 11 · 2026</div>
+                    <div class="voice-body">
+                      <strong>Cross-field validation at submit</strong>
+                      <p>
+                        <em>"You used 4 L discharge when measuring but wrote 2 L. Recheck."</em>
+                      </p>
+                      <div class="voice-stat">
+                        <span class="stat-chip">31 catches</span> this season ·
+                        <span class="stat-chip">12 re-submits</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="voice-item">
+                    <div class="voice-date">Apr 09 · 2026</div>
+                    <div class="voice-body">
+                      <strong>Lateral-on-trunk kept check</strong>
+                      <p>
+                        <em>"The lateral on the trunk hasn't been kept — it was expected."</em>
+                      </p>
+                      <div class="voice-stat">
+                        <span class="stat-chip">4 plots</span> flagged this week
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Why these 11? The rule chain, in plain words</div>
+                <div class="card-sub">Click a rule to see the rows it caught</div>
+              </div>
+              <div class="rulechain">
+                <div class="rc-step">
+                  <div class="rc-num">01</div>
+                  <div class="rc-body">
+                    <strong>218 plots visited yesterday</strong>
+                    <p class="rc-p">
+                      From Togo entries and WhatsApp group posts reconciled to plot master.
+                    </p>
+                  </div>
+                  <div class="rc-count">218</div>
+                </div>
+                <div class="rc-arrow">↓</div>
+                <div class="rc-step">
+                  <div class="rc-num">02</div>
+                  <div class="rc-body">
+                    <strong>Stage-specific rules applied</strong>
+                    <p class="rc-p">
+                      3 active stages × 47 rules in your Plot Category Excel.
+                    </p>
+                  </div>
+                  <div class="rc-count">218</div>
+                </div>
+                <div class="rc-arrow">↓</div>
+                <div class="rc-step">
+                  <div class="rc-num">03</div>
+                  <div class="rc-body">
+                    <strong>Grade shift detected on 58</strong>
+                    <p class="rc-p">
+                      Plots where today's grade differs from last visit's grade.
+                    </p>
+                  </div>
+                  <div class="rc-count">58</div>
+                </div>
+                <div class="rc-arrow">↓</div>
+                <div class="rc-step">
+                  <div class="rc-num">04</div>
+                  <div class="rc-body">
+                    <strong>C-grade or new-B + long gap</strong>
+                    <p class="rc-p">
+                      Either grade fell to C, or it fell to B and last visit was &gt; 25 days ago.
+                    </p>
+                  </div>
+                  <div class="rc-count">11</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Same logic runs nightly at 03:00 IST. You can see the audit trail for any plot.
+                </span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Yesterday's pickup · by agronomist</div>
+                <div class="card-sub">Who visited what, and what landed in the dashboard</div>
+              </div>
+              <div class="agro-mini">
+                <!-- mini agronomist bars -->
+                <div class="agro-mini-row">
+                  <div class="amr-name">Amit Fadtale</div>
+                  <div class="amr-bar"><span style="width: 96%"></span></div>
+                  <div class="amr-val">23 visits</div>
+                  <div class="amr-chip good">0 gaps</div>
+                </div>
+                <div class="agro-mini-row">
+                  <div class="amr-name">Abhishek Pardeshi</div>
+                  <div class="amr-bar"><span style="width: 84%"></span></div>
+                  <div class="amr-val">20 visits</div>
+                  <div class="amr-chip good">1 gap</div>
+                </div>
+                <div class="agro-mini-row">
+                  <div class="amr-name">Sf Krushna Gholap</div>
+                  <div class="amr-bar"><span style="width: 76%"></span></div>
+                  <div class="amr-val">18 visits</div>
+                  <div class="amr-chip good">0 gaps</div>
+                </div>
+                <div class="agro-mini-row">
+                  <div class="amr-name">Sf Rushikesh Kawale</div>
+                  <div class="amr-bar"><span style="width: 72%"></span></div>
+                  <div class="amr-val">17 visits</div>
+                  <div class="amr-chip good">0 gaps</div>
+                </div>
+                <div class="agro-mini-row">
+                  <div class="amr-name">Abhiraj Jadhav</div>
+                  <div class="amr-bar"><span style="width: 64%"></span></div>
+                  <div class="amr-val">15 visits</div>
+                  <div class="amr-chip warn">3 gaps &gt;25d</div>
+                </div>
+                <div class="agro-mini-row">
+                  <div class="amr-name">Sf Shubham Shinde</div>
+                  <div class="amr-bar"><span style="width: 60%"></span></div>
+                  <div class="amr-val">14 visits</div>
+                  <div class="amr-chip good">1 gap</div>
+                </div>
+                <div class="agro-mini-row muted">
+                  <div class="amr-name">… 16 more</div>
+                  <div class="amr-bar"><span style="width: 58%"></span></div>
+                  <div class="amr-val">111 visits</div>
+                  <div class="amr-chip">
+                    <a href="#" data-tab-link="agronomist" class="inline-link">view team</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== STAGE × ACREAGE TAB ===== -->
+        <section class="tab" id="tab-stage">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Stage × Acreage · your second ask</div>
+              <h1 class="page-title">
+                A grade is autopilot. <span class="title-accent">B is focus. C is attention.</span>
+              </h1>
+              <p class="page-sub">
+                4,012 acres across 3 active stages. Grades come from the Plot Category Excel you
+                shared — your rules, running on your data.
+              </p>
+            </div>
+            <div class="head-actions">
+              <div class="seg">
+                <button class="seg-btn active">Current</button>
+                <button class="seg-btn">vs Last week</button>
+                <button class="seg-btn">vs Last season</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Total active acreage</div>
+              <div class="kpi-value">4,012 <span class="kpi-unit">acres</span></div>
+              <div class="kpi-delta flat">2,487 farmers · 218 plots active today</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">A-grade share</div>
+              <div class="kpi-value">
+                <span class="good-text">41.3%</span>
+              </div>
+              <div class="kpi-delta up good">↑ 3.1 pp vs last season · target 45%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">C-grade share</div>
+              <div class="kpi-value">
+                <span class="danger-text">12.6%</span>
+              </div>
+              <div class="kpi-delta down good">↓ 2.9 pp vs last season</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Grade shifts overnight</div>
+              <div class="kpi-value">58</div>
+              <div class="kpi-delta">34 promotions · 24 demotions</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Acres by stage × grade</div>
+                <div class="card-sub">
+                  Numbers are live. Click a cell to see the plots inside it.
+                </div>
+              </div>
+              <div class="matrix">
+                <div class="matrix-row matrix-head">
+                  <div class="m-cell m-stage-head">Stage</div>
+                  <div class="m-cell m-head good">A · autopilot</div>
+                  <div class="m-cell m-head warn">B · focus</div>
+                  <div class="m-cell m-head danger">C · attention</div>
+                  <div class="m-cell m-head muted">Total</div>
+                </div>
+
+                <div class="matrix-row">
+                  <div class="m-cell m-stage">
+                    <div class="m-stage-name">Recut → Cordon</div>
+                    <div class="m-stage-meta">68 plots · 12 agronomists</div>
+                  </div>
+                  <div class="m-cell good" style="--fill: 0.62">
+                    <div class="m-big">821</div>
+                    <div class="m-small">acres · 55%</div>
+                  </div>
+                  <div class="m-cell warn" style="--fill: 0.42">
+                    <div class="m-big">514</div>
+                    <div class="m-small">acres · 34%</div>
+                  </div>
+                  <div class="m-cell danger" style="--fill: 0.28">
+                    <div class="m-big">162</div>
+                    <div class="m-small">acres · 11%</div>
+                  </div>
+                  <div class="m-cell m-total">
+                    <div class="m-big">1,497</div>
+                    <div class="m-small">acres</div>
+                  </div>
+                </div>
+
+                <div class="matrix-row">
+                  <div class="m-cell m-stage">
+                    <div class="m-stage-name">Cordon → Cane Maturity</div>
+                    <div class="m-stage-meta">94 plots · 18 agronomists</div>
+                  </div>
+                  <div class="m-cell good" style="--fill: 0.58">
+                    <div class="m-big">612</div>
+                    <div class="m-small">acres · 38%</div>
+                  </div>
+                  <div class="m-cell warn" style="--fill: 0.72">
+                    <div class="m-big">741</div>
+                    <div class="m-small">acres · 46%</div>
+                  </div>
+                  <div class="m-cell danger" style="--fill: 0.44">
+                    <div class="m-big">258</div>
+                    <div class="m-small">acres · 16%</div>
+                  </div>
+                  <div class="m-cell m-total">
+                    <div class="m-big">1,611</div>
+                    <div class="m-small">acres</div>
+                  </div>
+                </div>
+
+                <div class="matrix-row">
+                  <div class="m-cell m-stage">
+                    <div class="m-stage-name">Cane Development</div>
+                    <div class="m-stage-meta">56 plots · 14 agronomists</div>
+                  </div>
+                  <div class="m-cell good" style="--fill: 0.50">
+                    <div class="m-big">223</div>
+                    <div class="m-small">acres · 23%</div>
+                  </div>
+                  <div class="m-cell warn" style="--fill: 0.58">
+                    <div class="m-big">618</div>
+                    <div class="m-small">acres · 63%</div>
+                  </div>
+                  <div class="m-cell danger" style="--fill: 0.22">
+                    <div class="m-big">63</div>
+                    <div class="m-small">acres · 14%</div>
+                  </div>
+                  <div class="m-cell m-total">
+                    <div class="m-big">904</div>
+                    <div class="m-small">acres</div>
+                  </div>
+                </div>
+
+                <div class="matrix-row matrix-foot">
+                  <div class="m-cell m-stage"><strong>All active</strong></div>
+                  <div class="m-cell good">
+                    <div class="m-big">1,656</div>
+                    <div class="m-small">41.3%</div>
+                  </div>
+                  <div class="m-cell warn">
+                    <div class="m-big">1,873</div>
+                    <div class="m-small">46.7%</div>
+                  </div>
+                  <div class="m-cell danger">
+                    <div class="m-big">483</div>
+                    <div class="m-small">12.0%</div>
+                  </div>
+                  <div class="m-cell m-total">
+                    <div class="m-big">4,012</div>
+                    <div class="m-small">acres</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Remaining 37 stages are dormant — they'll activate in their season. Your rules
+                  cover all 40.
+                </span>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">The cells that moved</div>
+                  <div class="card-sub">Against last week</div>
+                </div>
+                <div class="movers">
+                  <div class="mover">
+                    <div class="mover-cell">
+                      <div class="mover-stage">Recut → Cordon</div>
+                      <div class="mover-grade good-text">A</div>
+                    </div>
+                    <div class="mover-change up">+ 47 acres</div>
+                    <div class="mover-why">
+                      Apr 16 rule promoted 6 grafted plots out of tank-calc alert.
+                    </div>
+                  </div>
+                  <div class="mover">
+                    <div class="mover-cell">
+                      <div class="mover-stage">Cordon → Cane</div>
+                      <div class="mover-grade danger-text">C</div>
+                    </div>
+                    <div class="mover-change up bad">+ 31 acres</div>
+                    <div class="mover-why">
+                      Moisture "saturated" flagged on 8 plots in Sawargao cluster.
+                    </div>
+                  </div>
+                  <div class="mover">
+                    <div class="mover-cell">
+                      <div class="mover-stage">Cane Development</div>
+                      <div class="mover-grade warn-text">B</div>
+                    </div>
+                    <div class="mover-change down good">− 18 acres</div>
+                    <div class="mover-why">
+                      Cane count ≥ 18 on 3 plots — moved to A.
+                    </div>
+                  </div>
+                  <div class="mover">
+                    <div class="mover-cell">
+                      <div class="mover-stage">Cordon → Cane</div>
+                      <div class="mover-grade good-text">A</div>
+                    </div>
+                    <div class="mover-change up">+ 12 acres</div>
+                    <div class="mover-why">
+                      Leaf size ≥ standard + no disease, sustained 3 visits.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">A-grade share over season</div>
+                  <div class="card-sub">Same stack last year · this year</div>
+                </div>
+                <div class="chart-wrap"><canvas id="chart-ayoy"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PLOT SCORECARD TAB ===== -->
+        <section class="tab" id="tab-plot">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Plot scorecard · 3rd screen</div>
+              <h1 class="page-title">
+                Baban Sakharam Kushare · Sawargao
+                <span class="title-accent">· 3.2 acres</span>
+              </h1>
+              <p class="page-sub">
+                Plot code <code>SF-NSK-SWG-0147</code> · Assigned to Amit Fadtale · 115 days from
+                plantation · Currently at <strong>Cordon → Cane Maturity</strong>
+              </p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost">⟵ Back to triage</button>
+              <button class="btn primary">Send visit instruction</button>
+            </div>
+          </header>
+
+          <div class="plot-grid">
+            <div class="card plot-summary">
+              <div class="plot-grade-big">
+                <div class="plot-grade-letter warn-text">B</div>
+                <div class="plot-grade-meta">
+                  <div class="pg-row">
+                    <span>Grade</span><strong class="warn-text">B · focus</strong>
+                  </div>
+                  <div class="pg-row">
+                    <span>Was</span><strong class="good-text">A</strong>
+                  </div>
+                  <div class="pg-row">
+                    <span>Moved</span><strong>3 visits ago</strong>
+                  </div>
+                  <div class="pg-row">
+                    <span>Why</span>
+                    <strong>Moisture saturated × 3</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="plot-rule-cause">
+                <div class="prc-head">What pushed it from A → B</div>
+                <div class="prc-rule">
+                  <span class="prc-tag">RULE · R-0142</span>
+                  <span class="prc-text">
+                    If moisture = <em>saturated</em> on ≥ 2 consecutive visits in Cordon→Cane stage,
+                    downgrade one level.
+                  </span>
+                </div>
+                <div class="prc-history">
+                  <span class="prc-dot bad"></span><span>Apr 11 — saturated</span>
+                  <span class="prc-dot bad"></span><span>Apr 14 — saturated</span>
+                  <span class="prc-dot warn"></span><span>Apr 17 — moist</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card plot-season">
+              <div class="card-head">
+                <div class="card-title">Season timeline · 8 visits</div>
+                <div class="card-sub">Grade trajectory, parameter by parameter</div>
+              </div>
+              <div class="timeline">
+                <!-- drawn via SVG -->
+                <svg viewBox="0 0 760 180" class="timeline-svg">
+                  <!-- grade band -->
+                  <rect x="0" y="15" width="760" height="22" rx="4" fill="var(--surface-alt)" />
+                  <text x="0" y="8" class="tl-band-label">Grade</text>
+                  <!-- stage dividers -->
+                  <line x1="210" y1="15" x2="210" y2="37" stroke="var(--border)" stroke-dasharray="3 3" />
+                  <line x1="440" y1="15" x2="440" y2="37" stroke="var(--border)" stroke-dasharray="3 3" />
+                  <text x="105" y="50" text-anchor="middle" class="tl-stage">Recut → Cordon</text>
+                  <text x="325" y="50" text-anchor="middle" class="tl-stage">Cordon → Cane</text>
+                  <text x="600" y="50" text-anchor="middle" class="tl-stage">Cane Development</text>
+
+                  <!-- grade cells -->
+                  <rect x="2" y="17" width="65" height="18" fill="var(--good)" opacity="0.75"/>
+                  <rect x="70" y="17" width="70" height="18" fill="var(--good)" opacity="0.75"/>
+                  <rect x="143" y="17" width="65" height="18" fill="var(--good)" opacity="0.75"/>
+                  <rect x="213" y="17" width="75" height="18" fill="var(--good)" opacity="0.75"/>
+                  <rect x="291" y="17" width="70" height="18" fill="var(--warn)" opacity="0.8"/>
+                  <rect x="364" y="17" width="72" height="18" fill="var(--warn)" opacity="0.8"/>
+                  <rect x="443" y="17" width="85" height="18" fill="var(--warn)" opacity="0.8"/>
+                  <rect x="531" y="17" width="220" height="18" fill="var(--surface)" stroke="var(--border)" stroke-dasharray="3 3"/>
+
+                  <!-- dots: visits -->
+                  <g class="visit" transform="translate(35,100)">
+                    <circle r="7" fill="var(--good)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Jan 04</text>
+                    <text y="44" text-anchor="middle" class="tl-param">vigour high</text>
+                  </g>
+                  <g class="visit" transform="translate(105,100)">
+                    <circle r="7" fill="var(--good)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Jan 26</text>
+                    <text y="44" text-anchor="middle" class="tl-param">canes 18</text>
+                  </g>
+                  <g class="visit" transform="translate(175,100)">
+                    <circle r="7" fill="var(--good)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Feb 16</text>
+                    <text y="44" text-anchor="middle" class="tl-param">vigour high</text>
+                  </g>
+                  <g class="visit" transform="translate(250,100)">
+                    <circle r="7" fill="var(--good)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Mar 08</text>
+                    <text y="44" text-anchor="middle" class="tl-param">leaf normal</text>
+                  </g>
+                  <g class="visit" transform="translate(325,100)">
+                    <circle r="7" fill="var(--warn)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Apr 09</text>
+                    <text y="44" text-anchor="middle" class="tl-param danger-text">moisture sat.</text>
+                  </g>
+                  <g class="visit" transform="translate(400,100)">
+                    <circle r="7" fill="var(--warn)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Apr 11</text>
+                    <text y="44" text-anchor="middle" class="tl-param danger-text">moisture sat.</text>
+                  </g>
+                  <g class="visit" transform="translate(485,100)">
+                    <circle r="7" fill="var(--warn)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Apr 14</text>
+                    <text y="44" text-anchor="middle" class="tl-param danger-text">moisture sat.</text>
+                  </g>
+                  <g class="visit" transform="translate(555,100)">
+                    <circle r="7" fill="var(--warn)" />
+                    <text y="28" text-anchor="middle" class="tl-date">Apr 17</text>
+                    <text y="44" text-anchor="middle" class="tl-param">moist · canes 14</text>
+                  </g>
+
+                  <!-- connecting line -->
+                  <polyline
+                    points="35,100 105,100 175,100 250,100 325,100 400,100 485,100 555,100"
+                    fill="none" stroke="var(--border)" stroke-width="1.5" />
+
+                  <!-- downgrade arrow -->
+                  <path d="M 290 85 Q 310 70 325 85" fill="none" stroke="var(--warn)" stroke-width="1.5" />
+                  <text x="307" y="66" text-anchor="middle" class="tl-label warn-text">A → B</text>
+
+                  <text x="640" y="105" class="tl-future">next visit · Apr 22</text>
+                  <line x1="620" y1="100" x2="680" y2="100"
+                    stroke="var(--border)" stroke-dasharray="3 3" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="card plot-params">
+              <div class="card-head">
+                <div class="card-title">All parameters · last visit</div>
+                <div class="card-sub">Apr 17 · submitted by Amit Fadtale at 10:24</div>
+              </div>
+              <div class="params-grid">
+                <div class="param"><span>No. of days</span><strong>115</strong></div>
+                <div class="param"><span>Vigour</span><strong>Medium</strong></div>
+                <div class="param danger"><span>Moisture</span><strong>Saturated → Moist</strong></div>
+                <div class="param"><span>Type of cordon</span><strong>Single T</strong></div>
+                <div class="param"><span>Disease</span><strong>No</strong></div>
+                <div class="param"><span>Pest</span><strong>No</strong></div>
+                <div class="param"><span>Tank calculated</span><strong>No</strong></div>
+                <div class="param"><span>Intercrop</span><strong>No</strong></div>
+                <div class="param"><span>Farmer present</span><strong>Yes</strong></div>
+                <div class="param"><span>No. of canes</span><strong>14</strong></div>
+                <div class="param"><span>Canopy cover</span><strong>72%</strong></div>
+                <div class="param"><span>Photos attached</span><strong>3</strong></div>
+              </div>
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Team fills 11 of 222 possible fields this stage — that's all the rules need.
+                  Full history preserved.
+                </span>
+              </div>
+            </div>
+
+            <div class="card plot-whatsapp">
+              <div class="card-head">
+                <div class="card-title">WhatsApp thread for this plot</div>
+                <div class="card-sub">Linked posts from the agronomy group</div>
+              </div>
+              <div class="wa-thread">
+                <div class="wa-msg">
+                  <div class="wa-head">
+                    <span class="wa-name">Amit Fadtale</span>
+                    <span class="wa-time">Apr 17 · 10:24</span>
+                  </div>
+                  <pre class="wa-body">Farmer - Baban sakharam kushare
+No of Days -115
+Vigour - medium
+Moisture - moist
+Type of cordon - single T
+Disease - No
+Pest - No
+Tank calculated - No
+Intercrop - No
+Farmer presence - Yes
+Village - sawargao</pre>
+                  <div class="wa-foot">
+                    <span class="wa-chip">3 photos</span>
+                    <span class="wa-chip good">parsed ✓</span>
+                    <span class="wa-chip">linked to SF-NSK-SWG-0147</span>
+                  </div>
+                </div>
+                <div class="wa-msg kp">
+                  <div class="wa-head">
+                    <span class="wa-name">KP</span>
+                    <span class="wa-time">Apr 11 · 09:18</span>
+                  </div>
+                  <pre class="wa-body">Moisture check la khade nai a ka???</pre>
+                  <div class="wa-foot">
+                    <span class="wa-chip soft">coaching · to Amit</span>
+                    <span class="wa-chip soft">follow-up open</span>
+                  </div>
+                </div>
+                <div class="wa-msg">
+                  <div class="wa-head">
+                    <span class="wa-name">Amit Fadtale</span>
+                    <span class="wa-time">Apr 11 · 08:03</span>
+                  </div>
+                  <pre class="wa-body">Farmer - Baban sakharam kushare
+No of Days -109
+Vigour - medium
+Moisture - saturated
+Type of cordon - single T
+Village - sawargao</pre>
+                  <div class="wa-foot">
+                    <span class="wa-chip">3 photos</span>
+                    <span class="wa-chip warn">rule R-0142 flagged</span>
+                  </div>
+                </div>
+                <div class="wa-voice">
+                  <div class="wa-head">
+                    <span class="wa-name">Amit Fadtale</span>
+                    <span class="wa-time">Apr 11 · 08:01 · voice · 00:20</span>
+                  </div>
+                  <div class="wa-body">
+                    <em>"Sir, this plot moisture is saturated again, same as last week.
+                    Planning to tell the farmer to reduce irrigation."</em>
+                  </div>
+                  <div class="wa-foot">
+                    <span class="wa-chip soft">Marathi · auto-transcribed</span>
+                    <span class="wa-chip good">attached to plot</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== AGRONOMIST TAB ===== -->
+        <section class="tab" id="tab-agronomist">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Agronomist activity · from your Apr 11 voice note</div>
+              <h1 class="page-title">
+                22 agronomists.
+                <span class="title-accent">This week, they visited 418 plots.</span>
+              </h1>
+              <p class="page-sub">
+                You asked for this in the Apr 11 voice note — "no record of how many visits
+                Kalpana or Abhishek did." Now there is.
+              </p>
+            </div>
+            <div class="head-actions">
+              <div class="seg">
+                <button class="seg-btn active">Week</button>
+                <button class="seg-btn">Month</button>
+                <button class="seg-btn">Season</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Active this week</div>
+              <div class="kpi-value">22 <span class="kpi-unit">/ 24</span></div>
+              <div class="kpi-delta warn-text">2 on leave</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Visits</div>
+              <div class="kpi-value">418</div>
+              <div class="kpi-delta good">avg 19 per agronomist</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Plots &gt; 25 day gap</div>
+              <div class="kpi-value">37</div>
+              <div class="kpi-delta down good">↓ from 112 in Jan</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Fill rate across team</div>
+              <div class="kpi-value">94%</div>
+              <div class="kpi-delta up good">was 58% · 222-field form</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Ranked by A-grade hit rate</div>
+              <div class="card-sub">
+                Who is getting plots to A-grade most consistently. Operator variance is real — use
+                this for coaching, not blame.
+              </div>
+            </div>
+            <div class="agro-table">
+              <div class="agro-head">
+                <div>#</div>
+                <div>Agronomist</div>
+                <div>Zone</div>
+                <div>Plots</div>
+                <div>Visits · 7d</div>
+                <div>A-grade rate</div>
+                <div>Trend</div>
+                <div>Gaps &gt; 25d</div>
+                <div>KP corrections</div>
+              </div>
+              <div id="agro-rows"></div>
+            </div>
+            <div class="card-foot">
+              <span class="foot-muted">
+                "KP corrections" = times you replied on WhatsApp with a coaching message. Not a
+                punishment — a signal. Rushikesh Kawale gets none and hits 72% A-rate.
+              </span>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Your coaching, distributed</div>
+                <div class="card-sub">
+                  You wrote 91 messages in 10 days last April. Now 274 a month. Here's who
+                  received what.
+                </div>
+              </div>
+              <div class="chart-wrap"><canvas id="chart-coaching"></canvas></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">The practice worth spreading</div>
+                <div class="card-sub">
+                  Rushikesh Kawale · 72% A-rate · 0 corrections · 18 visits/week
+                </div>
+              </div>
+              <div class="spread">
+                <div class="spread-item">
+                  <strong>Submits within 2 hours of visit</strong>
+                  <p>
+                    Median submit-to-visit delta: 1 h 47 min. Team median: 8 h 20 min.
+                  </p>
+                </div>
+                <div class="spread-item">
+                  <strong>Every post has 3+ photos</strong>
+                  <p>
+                    100% of his 76 April posts have photos. Team average: 68%.
+                  </p>
+                </div>
+                <div class="spread-item">
+                  <strong>Fills "farmer presence" every time</strong>
+                  <p>
+                    That one field predicts next-visit grade. More on this in Parameter study.
+                  </p>
+                </div>
+                <div class="spread-item">
+                  <strong>Flags issues before dashboard does</strong>
+                  <p>
+                    Voice-noted 4 moisture issues that later matched rule triggers.
+                  </p>
+                </div>
+              </div>
+              <div class="card-foot">
+                <button class="btn small ghost">Package as SOP draft</button>
+                <button class="btn small primary">Share to team group</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== RULES TAB ===== -->
+        <section class="tab" id="tab-rules">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Rules engine · your Excel, alive</div>
+              <h1 class="page-title">
+                47 rules active.
+                <span class="title-accent">12 you wrote yourself in the last 30 days.</span>
+              </h1>
+              <p class="page-sub">
+                Your Plot Category Excel was the seed. Every correction you post to the group
+                becomes a draft rule. You approve, edit, or discard — never us.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost">Export rule pack</button>
+              <button class="btn primary">+ New rule</button>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Active rules</div>
+              <div class="kpi-value">47</div>
+              <div class="kpi-delta">12 authored by KP · 35 from Plot Category Excel</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Triggered this month</div>
+              <div class="kpi-value">1,247</div>
+              <div class="kpi-delta up">↑ 18% on March</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Correct-flag rate</div>
+              <div class="kpi-value">91%</div>
+              <div class="kpi-delta good">when agronomist acts, grade improves</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Drafts from group</div>
+              <div class="kpi-value">4</div>
+              <div class="kpi-delta warn-text">awaiting your approval</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Rules you authored</div>
+                <div class="card-sub">
+                  Each one has a provenance — a message or voice note where you said it
+                </div>
+              </div>
+              <div class="rules-list" id="rules-list"></div>
+            </div>
+
+            <div class="card drafts">
+              <div class="card-head">
+                <div class="card-title">Drafts waiting for you</div>
+                <div class="card-sub">Pulled from this week's group coaching</div>
+              </div>
+              <div class="draft">
+                <div class="draft-src">
+                  <span class="draft-date">Apr 19 · 08:34</span>
+                  <em>
+                    "20-22 canes??? Check again, should be 14-16 at this stage for single T."
+                  </em>
+                </div>
+                <div class="draft-rule">
+                  <strong>Proposed rule:</strong> If stage = Cordon→Cane AND type of cordon = single
+                  T AND canes &gt; 18 → flag for recheck.
+                </div>
+                <div class="draft-actions">
+                  <button class="btn small ghost">Edit</button>
+                  <button class="btn small ghost">Discard</button>
+                  <button class="btn small primary">Approve</button>
+                </div>
+              </div>
+              <div class="draft">
+                <div class="draft-src">
+                  <span class="draft-date">Apr 18 · 19:12</span>
+                  <em>"Saturated? In Sawargao again? Reduce drip hours to 1h."</em>
+                </div>
+                <div class="draft-rule">
+                  <strong>Proposed rule:</strong> If moisture = saturated AND village = Sawargao AND
+                  same agronomist reports 2× in 14 days → escalate to block-level alert.
+                </div>
+                <div class="draft-actions">
+                  <button class="btn small ghost">Edit</button>
+                  <button class="btn small ghost">Discard</button>
+                  <button class="btn small primary">Approve</button>
+                </div>
+              </div>
+              <div class="draft">
+                <div class="draft-src">
+                  <span class="draft-date">Apr 17 · 14:02</span>
+                  <em>"Drip design yes kay asta?? Take photo of dripline in next visit."</em>
+                </div>
+                <div class="draft-rule">
+                  <strong>Proposed rule:</strong> If rule R-0142 triggers (tank-calc exception) →
+                  require dripline photo on next visit.
+                </div>
+                <div class="draft-actions">
+                  <button class="btn small ghost">Edit</button>
+                  <button class="btn small ghost">Discard</button>
+                  <button class="btn small primary">Approve</button>
+                </div>
+              </div>
+              <div class="draft">
+                <div class="draft-src">
+                  <span class="draft-date">Apr 15 · 11:47</span>
+                  <em>"Share me written recommendation of this block."</em>
+                </div>
+                <div class="draft-rule">
+                  <strong>Proposed rule:</strong> When a block has ≥ 3 plots demoted in one week →
+                  auto-request block-level recommendation.
+                </div>
+                <div class="draft-actions">
+                  <button class="btn small ghost">Edit</button>
+                  <button class="btn small ghost">Discard</button>
+                  <button class="btn small primary">Approve</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== FORECAST TAB ===== -->
+        <section class="tab" id="tab-forecast">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">V2 · Forecasting · prediction, not observation</div>
+              <h1 class="page-title">
+                14-day risk, block by block.
+                <span class="title-accent">Temperature × QC history.</span>
+              </h1>
+              <p class="page-sub">
+                This view was scoped together with you after V1 shipped. It uses your block-sensor
+                temperature feed and 11 months of QC history. Confidence bands are real — treat
+                everything below 70% as suggestive, not actionable.
+              </p>
+            </div>
+            <div class="head-actions">
+              <div class="seg">
+                <button class="seg-btn active">Disease risk</button>
+                <button class="seg-btn">Grade drop risk</button>
+                <button class="seg-btn">Weather stress</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">High-risk blocks · 7d</div>
+              <div class="kpi-value danger-text">3</div>
+              <div class="kpi-delta">Sawargao · Narayan Tembe · Khadk Malegaon</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Predicted demotions · 14d</div>
+              <div class="kpi-value warn-text">~ 28</div>
+              <div class="kpi-delta">± 6 · 82% confidence</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Model accuracy · last 30d</div>
+              <div class="kpi-value">78%</div>
+              <div class="kpi-delta good">↑ from 63% at launch</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Training data</div>
+              <div class="kpi-value">11 <span class="kpi-unit">months</span></div>
+              <div class="kpi-delta">8,412 plot-visits · 3 seasons partial</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Block-level risk · next 14 days</div>
+                <div class="card-sub">
+                  Downy mildew probability from temperature &amp; humidity pattern
+                </div>
+              </div>
+              <div class="chart-wrap tall"><canvas id="chart-forecast"></canvas></div>
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Shaded band = 80% confidence interval. Historical spikes (dashed) shown for
+                  context.
+                </span>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Heatmap · blocks × days</div>
+                  <div class="card-sub">Darker = higher disease probability</div>
+                </div>
+                <div class="heatmap" id="heatmap"></div>
+                <div class="heat-scale">
+                  <span>Low</span>
+                  <span class="heat-grad"></span>
+                  <span>High</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">What the model cannot do yet</div>
+                  <div class="card-sub">The honesty panel</div>
+                </div>
+                <ul class="honest">
+                  <li>
+                    <strong>No photo-based pest detection</strong> — needs labelled photos; you've
+                    shared 62% of what we need.
+                  </li>
+                  <li>
+                    <strong>No export-grade prediction</strong> — needs a full season of plot →
+                    final grade pairs; we have partial season 1 of 3.
+                  </li>
+                  <li>
+                    <strong>No cross-crop transfer</strong> — works on RR grape only. Banana and
+                    pomegranate models will be separate, starting Month 4.
+                  </li>
+                  <li>
+                    <strong>Predictions under 70% confidence are not alerts</strong> — they show in
+                    this tab but will not reach Today tab.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PARAMETER STUDY TAB ===== -->
+        <section class="tab" id="tab-parameters">
+          <header class="page-head">
+            <div>
+              <div class="eyebrow">Parameter study · the 10-of-222 finding</div>
+              <h1 class="page-title">
+                Of the 222 parameters you capture,
+                <span class="title-accent">11 carry 87% of the signal.</span>
+              </h1>
+              <p class="page-sub">
+                From 8,412 plot-visit rows mapped to final export grade. The full list of 222 is
+                kept — but for the 3 active stages, the team now fills fewer fields, and fill rate
+                climbed from 58% to 94%.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button class="btn ghost">Methods note</button>
+              <button class="btn primary">Download full ranking</button>
+            </div>
+          </header>
+
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-label">Parameters captured</div>
+              <div class="kpi-value">222</div>
+              <div class="kpi-delta">across 40 stages · full data model</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Signal-carrying parameters</div>
+              <div class="kpi-value">11</div>
+              <div class="kpi-delta good">87% of grade variance explained</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Fields team now fills · per visit</div>
+              <div class="kpi-value">14 <span class="kpi-unit">/ 22 possible</span></div>
+              <div class="kpi-delta good">stage-specific · was 22</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Fill rate · team-wide</div>
+              <div class="kpi-value">94%</div>
+              <div class="kpi-delta up good">↑ from 58% · April 2025</div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Top 11 parameters by predictive power</div>
+                <div class="card-sub">
+                  Gini importance from a gradient-boosted model, validated on 3 holdout folds
+                </div>
+              </div>
+              <div class="chart-wrap tall"><canvas id="chart-params"></canvas></div>
+              <div class="card-foot">
+                <span class="foot-muted">
+                  Soft insight, methodology available on request. Confidence climbs every season.
+                </span>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Fields we stopped asking</div>
+                  <div class="card-sub">Kept in the data model, removed from the daily form</div>
+                </div>
+                <ul class="dropped">
+                  <li>Leaf colour code (7 levels) · redundant with vigour</li>
+                  <li>Wind direction · no predictive value</li>
+                  <li>Soil pH check · collected quarterly instead of weekly</li>
+                  <li>Canopy shape · captured in photo, not needed as text</li>
+                  <li>Drip emitter brand · captured once per plot, not per visit</li>
+                  <li>…and 3 more · see full diff</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Fields we added</div>
+                  <div class="card-sub">Because they started to matter</div>
+                </div>
+                <ul class="added">
+                  <li>
+                    <strong>Moisture stability</strong> · 3-visit rolling state · predicts C-drop
+                  </li>
+                  <li>
+                    <strong>Agronomist presence delta</strong> · days since same agronomist saw plot
+                  </li>
+                  <li>
+                    <strong>Block temperature 7d peak</strong> · joined from sensor feed · V2 input
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">The form an agronomist fills today</div>
+              <div class="card-sub">
+                Cordon → Cane Maturity · 14 fields · down from 22 · 94% fill rate
+              </div>
+            </div>
+            <div class="form-preview">
+              <div class="fp-col">
+                <div class="fp-field kept"><span>Farmer name</span><small>auto-filled</small></div>
+                <div class="fp-field kept"><span>No. of days</span><small>signal: 0.82</small></div>
+                <div class="fp-field kept strong"><span>Vigour</span><small>signal: 0.91</small></div>
+                <div class="fp-field kept strong"><span>Moisture</span><small>signal: 0.88</small></div>
+                <div class="fp-field kept"><span>Type of cordon</span><small>signal: 0.64</small></div>
+                <div class="fp-field kept strong"><span>Disease</span><small>signal: 0.85</small></div>
+                <div class="fp-field kept"><span>Pest</span><small>signal: 0.71</small></div>
+              </div>
+              <div class="fp-col">
+                <div class="fp-field kept"><span>Tank calculated</span><small>signal: 0.58</small></div>
+                <div class="fp-field kept"><span>Intercrop</span><small>signal: 0.44</small></div>
+                <div class="fp-field kept strong"><span>Farmer presence</span><small>signal: 0.77</small></div>
+                <div class="fp-field kept"><span>Village</span><small>auto-joined</small></div>
+                <div class="fp-field kept"><span>No. of canes</span><small>signal: 0.69</small></div>
+                <div class="fp-field kept"><span>Canopy cover %</span><small>signal: 0.52</small></div>
+                <div class="fp-field kept"><span>Photo · 3 min</span><small>mandatory</small></div>
+              </div>
+              <div class="fp-col">
+                <div class="fp-field dropped"><span>Leaf colour code</span></div>
+                <div class="fp-field dropped"><span>Wind direction</span></div>
+                <div class="fp-field dropped"><span>Soil pH</span></div>
+                <div class="fp-field dropped"><span>Canopy shape</span></div>
+                <div class="fp-field dropped"><span>Drip emitter brand</span></div>
+                <div class="fp-field dropped"><span>Leaf size mm</span></div>
+                <div class="fp-field dropped"><span>Shoot angle</span></div>
+                <div class="fp-field dropped"><span>+ 9 more dropped</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-foot">
+          <div>
+            Kalpanjay OS · built for Sahyadri Farms · data refresh every 6 hours ·
+            snapshot 21 April 2026
+          </div>
+          <div>
+            All rules sourced from Plot Category Excel + WhatsApp group · 4,012 acres · 2,487 farmers
+            · 22 agronomists
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
